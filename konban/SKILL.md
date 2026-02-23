@@ -61,6 +61,13 @@ python3 <script> create "Task" --priority High
 python3 <script> log PAGE_ID "Details and context here"
 ```
 
+**When a task has associated content (draft text, a plan, deliverable outline), log it immediately after creation.** The task body is the working surface — future sessions should find the content there, not have to reconstruct it:
+```bash
+# Create task, then log the deliverable content into the body
+python3 <script> create "Write blog post about X" --priority Medium --due 2026-03-02
+python3 <script> log PAGE_ID "DRAFT:\n\nHey everyone, I built a thing..."
+```
+
 **`log` takes a PAGE_ID, not a task name.** Use the ID returned by `create` or found via `search`:
 ```bash
 # WRONG: log "Task name" "Progress note"
